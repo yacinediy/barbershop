@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #111111;
+  --foreground: #eeeeee;
+
+  --primary: #d4af37;
+  --primary-hover: #b5952f;
+
+  --surface: #1a1a1a;
+
+  /* Font fallbacks (values should come from layout.js variables) */
+  --font-inter: ui-sans-serif, system-ui, sans-serif;
+  --font-playfair: Georgia, serif;
+}
+
+@layer base {
+  body {
+    @apply bg-black text-gray-100 font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-playfair font-bold text-white;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
